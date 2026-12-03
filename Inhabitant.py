@@ -1,5 +1,8 @@
-class Inhabitant:
-    """Base class for anything that lives on a planet.
+from abc import ABC, abstractmethod
+
+
+class Inhabitant(ABC):
+    """Abstract base class for anything that lives on a planet.
 
     Holds the attributes (name, age, energy) and methods (eat, grow, move)
     shared by Human, Robot and Alien, so they are written only once.
@@ -7,6 +10,11 @@ class Inhabitant:
 
     MAX_ENERGY = 100
 
+    # Python only stops an ABC being instantiated if it has at least one
+    # abstract method. Marking __init__ abstract means Inhabitant() fails,
+    # while subclasses (which define their own __init__) still work and
+    # reuse this code by calling super().__init__().
+    @abstractmethod
     def __init__(self, name="Inhabitant", age=0, energy=MAX_ENERGY):
         self.name = name
         self.age = age
@@ -43,10 +51,8 @@ class Inhabitant:
 
 
 if __name__ == "__main__":
-    # create an Inhabitant and test the shared methods
-    inhabitant = Inhabitant("Test", 10, 50)
-    print(repr(inhabitant))
-    inhabitant.eat(30)
-    inhabitant.move(20)
-    inhabitant.grow()
-    print(inhabitant)
+    # Inhabitant is abstract, so this should fail
+    try:
+        inhabitant = Inhabitant()
+    except TypeError as error:
+        print("Inhabitant is abstract:", error)
